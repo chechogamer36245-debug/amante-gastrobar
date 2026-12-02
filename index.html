@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Amante Admin" />
+  <title>Amante Administración</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .pin-gate{position:fixed;inset:0;background:radial-gradient(circle at top,#1f1924 0%,#09090b 60%);display:grid;place-items:center;padding:20px;z-index:99999;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;color:#fafafa}
+    .pin-gate.hidden{display:none!important}
+    .pin-box{width:100%;max-width:340px;background:#141418;border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:28px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+    .pin-box.shake{animation:pinShake .36s ease}
+    @keyframes pinShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+    .pin-emblem{width:56px;height:56px;margin:0 auto 14px;border-radius:16px;background:linear-gradient(135deg,#e11d48,#9f1239);display:grid;place-items:center;font-weight:800;font-size:1.35rem;color:#fff;box-shadow:0 10px 25px rgba(225,29,72,.32)}
+    .pin-box h2{font-size:1.2rem;font-weight:800;margin:0}
+    .pin-box p{font-size:.82rem;color:#a1a1aa;margin:6px 0 0}
+    .pin-dots{display:flex;justify-content:center;gap:14px;margin:22px 0 10px}
+    .pin-dots span{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.22);transition:all .15s ease}
+    .pin-dots span.filled{background:#f43f5e;border-color:#f43f5e;box-shadow:0 0 12px rgba(244,63,94,.55)}
+    .pin-err{min-height:20px;font-size:.8rem;color:#fb7185;margin-bottom:12px;font-weight:600}
+    .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .pin-pad button{height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:#1f1f24;color:#fafafa;font-size:1.25rem;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .pin-pad button:active{transform:scale(.95);background:rgba(244,63,94,.25)}
+    .pin-pad button.fn{font-size:1rem;color:#a1a1aa}
+    .pin-ft{margin-top:18px;font-size:.72rem;color:#a1a1aa}
+  </style>
+</head>
+<body>
+  <div class="pin-gate" id="pinGate">
+    <div class="pin-box" id="pinBox">
+      <div class="pin-emblem">A</div>
+      <h2>Amante Gastrobar</h2>
+      <p>Ingresa tu PIN de 4 dígitos para acceder</p>
+      <div class="pin-dots" id="pinDots"><span></span><span></span><span></span><span></span></div>
+      <div class="pin-err" id="pinErr"></div>
+      <div class="pin-pad" id="pinPad">
+        <button type="button" data-k="1">1</button>
+        <button type="button" data-k="2">2</button>
+        <button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button>
+        <button type="button" data-k="5">5</button>
+        <button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button>
+        <button type="button" data-k="8">8</button>
+        <button type="button" data-k="9">9</button>
+        <button type="button" class="fn" data-k="clear">C</button>
+        <button type="button" data-k="0">0</button>
+        <button type="button" class="fn" data-k="back">⌫</button>
+      </div>
+      <div class="pin-ft">🔐 Cifrado AES-256-CBC · PBKDF2</div>
+    </div>
+  </div>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo">A</div>
+        <div class="brand-text">
+          <span class="brand-name">AMANTE</span>
+          <span class="brand-sub" id="header-subtitle">Gastrobar · Admin</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <select id="month-selector" class="month-select" aria-label="Seleccionar mes"></select>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View -->
+    <main id="app-view" class="main-content"></main>
+
+    <!-- Floating Quick Add Button -->
+    <button id="fab-add" class="fab" aria-label="Agregar movimiento">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-btn active" data-tab="inicio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-btn" data-tab="gastos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+          <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path>
+          <path d="M12 17.5v-11"></path>
+        </svg>
+        <span>Gastos</span>
+      </button>
+      <button class="nav-btn" data-tab="nomina">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>Nómina</span>
+      </button>
+      <button class="nav-btn" data-tab="ventas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+          <polyline points="16 7 22 7 22 13"></polyline>
+        </svg>
+        <span>Ventas</span>
+      </button>
+      <button class="nav-btn" data-tab="mas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>Más</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Bottom Sheet Modal -->
+  <div id="sheet-overlay" class="sheet-overlay" role="dialog" aria-modal="true">
+    <div id="sheet-panel" class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="sheet-title" class="sheet-title"></h2>
+        <button id="sheet-close" class="icon-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Import -->
+  <input id="file-import-input" type="file" accept=".js,.json" hidden />
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Encrypted Database Seed -->
+  <script src="./datos_gastrobar_cifrados.js"></script>
+  <script>
+    (() => {
+      const b64ToBytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      async function decryptSeed(enc, pin) {
+        const salt = b64ToBytes(enc.salt);
+        const iv = b64ToBytes(enc.iv);
+        const mac = b64ToBytes(enc.mac);
+        const ct = b64ToBytes(enc.ct);
+        const baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveBits"]);
+        const keyBits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: enc.iter || 100000, hash: "SHA-256" }, baseKey, 256);
+        const hmacKey = await crypto.subtle.importKey("raw", keyBits, { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+        const ivAndCt = new Uint8Array(iv.length + ct.length);
+        ivAndCt.set(iv, 0);
+        ivAndCt.set(ct, iv.length);
+        const ok = await crypto.subtle.verify("HMAC", hmacKey, mac, ivAndCt);
+        if (!ok) throw new Error("PIN_INVALID");
+        const aesKey = await crypto.subtle.importKey("raw", keyBits, "AES-CBC", false, ["decrypt"]);
+        const plainBuf = await crypto.subtle.decrypt({ name: "AES-CBC", iv }, aesKey, ct);
+        return new TextDecoder().decode(plainBuf);
+      }
+
+      let pin = "", busy = false;
+      const gate = document.getElementById("pinGate");
+      const box = document.getElementById("pinBox");
+      const dots = document.querySelectorAll("#pinDots span");
+      const err = document.getElementById("pinErr");
+      const paint = () => dots.forEach((d, i) => d.classList.toggle("filled", i < pin.length));
+
+      async function unlock(code) {
+        if (busy) return;
+        busy = true;
+        err.textContent = "Descifrando...";
+        try {
+          const jsCode = await decryptSeed(window.GASTROBAR_DATA_CIFRADA, code);
+          sessionStorage.setItem("gastrobar_pin_ok", code);
+          const sSeed = document.createElement("script");
+          sSeed.textContent = jsCode;
+          document.body.appendChild(sSeed);
+          const sApp = document.createElement("script");
+          sApp.src = "./app.js";
+          sApp.onload = () => document.dispatchEvent(new Event("DOMContentLoaded"));
+          document.body.appendChild(sApp);
+          gate.classList.add("hidden");
+        } catch {
+          err.textContent = "PIN incorrecto";
+          box.classList.remove("shake");
+          void box.offsetWidth;
+          box.classList.add("shake");
+          pin = "";
+          paint();
+          busy = false;
+        }
+      }
+
+      function press(k) {
+        if (busy) return;
+        err.textContent = "";
+        if (k === "clear") { pin = ""; paint(); return; }
+        if (k === "back") { pin = pin.slice(0, -1); paint(); return; }
+        if (/^\d$/.test(k) && pin.length < 4) {
+          pin += k;
+          paint();
+          if (pin.length === 4) unlock(pin);
+        }
+      }
+
+      document.getElementById("pinPad").addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (b && b.dataset.k) press(b.dataset.k);
+      });
+      window.addEventListener("keydown", (e) => {
+        if (gate.classList.contains("hidden")) return;
+        if (/^\d$/.test(e.key)) press(e.key);
+        else if (e.key === "Backspace") press("back");
+        else if (e.key === "Escape") press("clear");
+      });
+
+      const saved = sessionStorage.getItem("gastrobar_pin_ok");
+      if (saved && window.GASTROBAR_DATA_CIFRADA) unlock(saved);
+    })();
+  </script>
+</body>
+</html>
