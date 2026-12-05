@@ -225,24 +225,32 @@
     return database;
   }
 
+  function computeSeedSignature(d) {
+    if (!d) return '';
+    const expSum = (d.expenses || []).reduce((a, x) => a + (Number(x.valor) || 0), 0);
+    const salSum = (d.dailySales || []).reduce((a, x) => a + (Number(x.toggleTotal) || 0), 0);
+    const paySum = (d.payroll || []).reduce((a, x) => a + (Number(x.toggleTotal) || 0), 0);
+    const annSum = (d.annual2026 || []).reduce((a, x) => a + (Number(x.ingresosTotal) || 0) + (Number(x.egresosTotal) || 0), 0);
+    return `${(d.expenses || []).length}_${(d.dailySales || []).length}_${(d.payroll || []).length}_${expSum}_${salSum}_${paySum}_${annSum}`;
+  }
+
   function loadDB() {
     const seed = typeof window.AMANTE_ADMINISTRACION_DB !== 'undefined'
       ? ensureIds(deepClone(window.AMANTE_ADMINISTRACION_DB))
       : null;
+    const seedSig = computeSeedSignature(seed);
 
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
+      const savedSig = localStorage.getItem(STORAGE_KEY + '_seed_sig') || '';
       if (saved) {
         const parsed = ensureIds(JSON.parse(saved));
-        // Si el seed del servidor tiene más registros o fecha de auditoría más reciente, actualizar automáticamente
-        if (seed) {
-          const seedCount = (seed.expenses?.length || 0) + (seed.dailySales?.length || 0) + (seed.payroll?.length || 0);
-          const localCount = (parsed.expenses?.length || 0) + (parsed.dailySales?.length || 0) + (parsed.payroll?.length || 0);
-          if (seedCount > localCount) {
-            db = seed;
-            saveDB();
-            return;
-          }
+        // Si el seed del servidor cambió (nuevos datos o montos actualizados), refrescar automáticamente
+        if (seed && seedSig !== savedSig) {
+          db = seed;
+          localStorage.setItem(STORAGE_KEY + '_seed_sig', seedSig);
+          saveDB();
+          return;
         }
         db = parsed;
         return;
@@ -253,6 +261,7 @@
 
     if (seed) {
       db = seed;
+      try { localStorage.setItem(STORAGE_KEY + '_seed_sig', seedSig); } catch (e) {}
       saveDB();
     } else {
       db = getEmptyDB();
