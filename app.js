@@ -113,6 +113,19 @@
     return 'Semana 5';
   }
 
+  function shiftISO(dateStr, deltaDays) {
+    const [y, m, d] = (dateStr || todayISO()).split('-').map(Number);
+    const dt = new Date(y, m - 1, d + deltaDays);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function formatShortDate(dateStr) {
+    if (!dateStr || !dateStr.includes('-')) return dateStr || '';
+    const [, m, d] = dateStr.split('-').map(Number);
+    const monShort = (MONTHS_ES[String(m).padStart(2, '0')] || ['', ''])[1];
+    return `${String(d).padStart(2, '0')} ${monShort}`;
+  }
+
   function formatDayLabel(dateStr) {
     if (!dateStr || !dateStr.includes('-')) return dateStr || '';
     const [y, m, d] = dateStr.split('-').map(Number);
@@ -486,11 +499,31 @@
 
   function getRecentActiveDates(limit = 7) {
     const today = todayISO();
-    const dateSet = new Set([today]);
-    (db.dailySales || []).forEach(s => { if ((Number(s.toggleTotal) || 0) > 0) dateSet.add(s.date); });
-    (db.expenses || []).forEach(e => { if (e.date) dateSet.add(e.date); });
-    (db.payroll || []).forEach(p => { if (p.date) dateSet.add(p.date); });
+    const mFilter = state.month;
+    const dateSet = new Set();
+    if (mFilter === 'ALL' || today.startsWith(mFilter)) {
+      dateSet.add(today);
+    }
+    (db.dailySales || []).forEach(s => {
+      if ((Number(s.toggleTotal) || 0) > 0 && (mFilter === 'ALL' || s.month === mFilter)) dateSet.add(s.date);
+    });
+    (db.expenses || []).forEach(e => {
+      if (e.date && (mFilter === 'ALL' || e.month === mFilter)) dateSet.add(e.date);
+    });
+    (db.payroll || []).forEach(p => {
+      if (p.date && (mFilter === 'ALL' || p.month === mFilter)) dateSet.add(p.date);
+    });
     return Array.from(dateSet).sort().reverse().slice(0, limit);
+  }
+
+  function syncDayToMonth(monthKey) {
+    const today = todayISO();
+    if (monthKey === 'ALL' || today.startsWith(monthKey)) {
+      state.selectedDay = today;
+      return;
+    }
+    const dates = getRecentActiveDates(1);
+    state.selectedDay = dates.length ? dates[0] : `${monthKey}-01`;
   }
 
   // --- Bottom Sheet Controller ---
@@ -535,7 +568,7 @@
     const recentDates = getRecentActiveDates(8);
 
     const dayPillsHtml = recentDates.map(dt => {
-      const lbl = dt === today ? `Hoy (${formatDayLabel(dt)})` : formatDayLabel(dt);
+      const lbl = dt === today ? 'Hoy' : formatShortDate(dt);
       return `<button class="pill ${dt === activeDay ? 'active' : ''}" data-select-day="${dt}">${esc(lbl)}</button>`;
     }).join('');
 
@@ -613,15 +646,22 @@
           <div>
             <span class="today-badge-live">
               <span class="live-dot"></span>
-              ${isToday ? 'DÍA ACTUAL EN VIVO (HOY)' : `INSPECCIONANDO DÍA: ${esc(formatDayLabel(activeDay))}`}
+              ${isToday ? 'HOY EN VIVO' : esc(formatShortDate(activeDay).toUpperCase())}
             </span>
-            <h2 class="today-title">${esc(formatFullDayLabel(activeDay))}</h2>
-            <div class="today-sub">${esc(getWeekLabel(activeDay))} · Toca cualquier día para ver todos sus datos</div>
+            <h2 class="today-title">${esc(formatDayLabel(activeDay))}</h2>
+            <div class="today-sub">${esc(getWeekLabel(activeDay))} · ${esc(getMonthLabel(activeDay.slice(0, 7)))}</div>
           </div>
-          <input type="date" id="today-date-picker" class="month-select" style="padding:5px 10px;background-image:none;font-size:12px" value="${esc(activeDay)}" aria-label="Elegir fecha" />
+          <div class="date-stepper" aria-label="Cambiar fecha">
+            <button type="button" class="date-step-btn" data-step-day="-1" aria-label="Día anterior">‹</button>
+            <label class="date-cal-wrap" title="Elegir fecha">
+              <span>${isToday ? 'Hoy' : esc(formatShortDate(activeDay))}</span>
+              <input type="date" id="today-date-picker" class="date-cal-input" value="${esc(activeDay)}" aria-label="Elegir fecha" />
+            </label>
+            <button type="button" class="date-step-btn" data-step-day="1" aria-label="Día siguiente">›</button>
+          </div>
         </div>
 
-        <div class="pills-scroll" style="margin-bottom:8px">${dayPillsHtml}</div>
+        <div class="pills-scroll" style="margin-bottom:10px">${dayPillsHtml}</div>
 
         <div class="today-grid-2x2">
           <div class="today-stat-box">
@@ -693,8 +733,6 @@
     const lastCash = audits.find(a => /efectivo/i.test(a.cuenta));
 
     return `
-      ${renderMonthPillsBar()}
-
       ${renderTodaySection()}
 
       <section class="quick-actions">
@@ -2116,6 +2154,16 @@
     view.querySelectorAll('[data-select-day]').forEach(el => {
       el.addEventListener('click', () => {
         state.selectedDay = el.dataset.selectDay;
+        if (state.month !== 'ALL') state.month = state.selectedDay.slice(0, 7);
+        render();
+      });
+    });
+
+    view.querySelectorAll('[data-step-day]').forEach(el => {
+      el.addEventListener('click', () => {
+        const nextDay = shiftISO(state.selectedDay || todayISO(), Number(el.dataset.stepDay));
+        state.selectedDay = nextDay;
+        if (state.month !== 'ALL') state.month = nextDay.slice(0, 7);
         render();
       });
     });
@@ -2125,6 +2173,7 @@
       dayPicker.addEventListener('change', e => {
         if (e.target.value) {
           state.selectedDay = e.target.value;
+          if (state.month !== 'ALL') state.month = e.target.value.slice(0, 7);
           render();
         }
       });
@@ -2133,6 +2182,7 @@
     view.querySelectorAll('[data-pick-month]').forEach(el => {
       el.addEventListener('click', () => {
         state.month = el.dataset.pickMonth;
+        syncDayToMonth(state.month);
         render();
         if (window.scrollY > 120) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2253,10 +2303,12 @@
   // --- Bootstrap ---
   document.addEventListener('DOMContentLoaded', () => {
     state.selectedDay = todayISO();
+    state.month = state.selectedDay.slice(0, 7);
     loadDB();
 
     document.getElementById('month-selector').addEventListener('change', e => {
       state.month = e.target.value;
+      syncDayToMonth(state.month);
       render();
     });
 
