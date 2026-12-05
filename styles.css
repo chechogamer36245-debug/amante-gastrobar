@@ -1125,6 +1125,58 @@ html, body {
 .text-muted { color: var(--text-muted); }
 .text-dim { color: var(--text-dim); }
 
+/* Stepper minimalista de fechas */
+.date-stepper {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.date-step-btn {
+  width: 30px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.date-step-btn:active {
+  background: var(--surface-3);
+  color: var(--text);
+}
+.date-cal-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  height: 28px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  cursor: pointer;
+}
+.date-cal-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: none;
+}
+
 /* Barra rápida de meses */
 .month-pills-bar {
   display: flex;
