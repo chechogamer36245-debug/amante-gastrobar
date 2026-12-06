@@ -588,9 +588,9 @@
       movRows.push(`
         <div class="today-mov-row" data-inspect-sale="${esc(s._id)}" style="cursor:pointer">
           <div class="today-mov-left">
-            <div class="today-mov-title">💵 Cierre de Ventas (${esc(s.dayLabel || formatDayLabel(s.date))})</div>
+            <div class="today-mov-title">Cierre de ventas (${esc(s.dayLabel || formatDayLabel(s.date))})</div>
             <div class="today-mov-sub">Efectivo ${formatCOP(s.efectivo)} · Transf. ${formatCOP(s.transferencias)} · Datáfono ${formatCOP(s.datafono)}</div>
-            <div class="today-mov-sub">🍸 Bebidas ${formatCOP(s.bebidas)} · 🍔 Cocina ${formatCOP(s.cocina)}${s.notas ? ` · ${esc(s.notas)}` : ''}</div>
+            <div class="today-mov-sub">Bebidas ${formatCOP(s.bebidas)} · Cocina ${formatCOP(s.cocina)}${s.notas ? ` · ${esc(s.notas)}` : ''}</div>
           </div>
           <div class="today-mov-val num text-green">+${formatCOP(s.toggleTotal)}</div>
         </div>
@@ -601,8 +601,8 @@
       movRows.push(`
         <div class="today-mov-row" data-inspect-expense="${esc(e._id)}" style="cursor:pointer">
           <div class="today-mov-left">
-            <div class="today-mov-title">🧾 ${esc(e.proveedor || 'Proveedor')} — ${esc(e.concepto || 'Gasto')}</div>
-            <div class="today-mov-sub">Categoría: ${esc(e.cat)} · Pago: ${esc(e.metodo)} · ${esc(e.week || '')}</div>
+            <div class="today-mov-title">${esc(e.proveedor || 'Proveedor')} — ${esc(e.concepto || 'Gasto')}</div>
+            <div class="today-mov-sub">${esc(e.cat)} · ${esc(e.metodo)}${e.week ? ` · ${esc(e.week)}` : ''}</div>
           </div>
           <div class="today-mov-val num text-red">-${formatCOP(e.valor)}</div>
         </div>
@@ -616,7 +616,7 @@
       movRows.push(`
         <div class="today-mov-row">
           <div class="today-mov-left">
-            <div class="today-mov-title">👥 Nómina del Día (${(p.shifts || []).length} turnos)</div>
+            <div class="today-mov-title">Nómina del día (${(p.shifts || []).length} turnos)</div>
             <div class="today-mov-sub">${esc(empDetail || 'Jornada registrada')}</div>
           </div>
           <div class="today-mov-val num text-amber">-${formatCOP(p.toggleTotal)}</div>
@@ -625,10 +625,10 @@
     });
 
     const latestClosureHint = (dSum.ventaTotal === 0 && dSum.latestSale && dSum.latestSale.date !== activeDay)
-      ? `<div class="today-mov-row" data-select-day="${esc(dSum.latestSale.date)}" style="cursor:pointer;border-color:rgba(245,158,11,0.3);background:rgba(245,158,11,0.06)">
+      ? `<div class="today-mov-row" data-select-day="${esc(dSum.latestSale.date)}" style="cursor:pointer;border-color:rgba(224,159,62,0.28);background:rgba(224,159,62,0.06)">
            <div class="today-mov-left">
-             <div class="today-mov-title" style="color:var(--accent)">📌 Último cierre de ventas registrado: ${esc(formatDayLabel(dSum.latestSale.date))}</div>
-             <div class="today-mov-sub">Venta: ${formatCOP(dSum.latestSale.toggleTotal)} (Bebidas ${formatCOP(dSum.latestSale.bebidas)} · Cocina ${formatCOP(dSum.latestSale.cocina)}) — Toca para ver ese día</div>
+             <div class="today-mov-title" style="color:var(--accent)">Último cierre registrado: ${esc(formatDayLabel(dSum.latestSale.date))}</div>
+             <div class="today-mov-sub">Venta ${formatCOP(dSum.latestSale.toggleTotal)} (Bebidas ${formatCOP(dSum.latestSale.bebidas)} · Cocina ${formatCOP(dSum.latestSale.cocina)})</div>
            </div>
            <div class="today-mov-val num text-amber">${formatCOP(dSum.latestSale.toggleTotal)}</div>
          </div>`
@@ -636,7 +636,7 @@
 
     const movementsBlock = movRows.length
       ? `<div class="today-movements">
-           <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">
+           <div style="font-size:12px;font-weight:500;color:var(--text-muted)">
              Movimientos del día (${movRows.length})
            </div>
            ${movRows.join('')}
@@ -644,7 +644,7 @@
          </div>`
       : `<div class="today-movements">
            <div style="font-size:12px;color:var(--text-muted)">
-             Aún no hay movimientos registrados en <strong>${esc(formatDayLabel(activeDay))}</strong>. Usa los botones de abajo para registrar hoy.
+             Sin movimientos en ${esc(formatDayLabel(activeDay))}
            </div>
            ${latestClosureHint}
          </div>`;
@@ -655,7 +655,7 @@
           <div>
             <span class="today-badge-live">
               <span class="live-dot"></span>
-              ${isToday ? 'HOY EN VIVO' : esc(formatShortDate(activeDay).toUpperCase())}
+              ${isToday ? 'Hoy en vivo' : esc(formatShortDate(activeDay))}
             </span>
             <h2 class="today-title">${esc(formatDayLabel(activeDay))}</h2>
             <div class="today-sub">${esc(getWeekLabel(activeDay))} · ${esc(getMonthLabel(activeDay.slice(0, 7)))}</div>
@@ -670,35 +670,35 @@
           </div>
         </div>
 
-        <div class="pills-scroll" style="margin-bottom:10px">${dayPillsHtml}</div>
+        <div class="pills-scroll" style="margin-bottom:12px">${dayPillsHtml}</div>
 
         <div class="today-grid-2x2">
           <div class="today-stat-box">
-            <div class="today-stat-label"><span>💵 Ventas del Día</span><span class="text-green">●</span></div>
+            <div class="today-stat-label"><span>Ventas del día</span><span class="text-green">●</span></div>
             <div class="today-stat-val num text-green">${formatCOP(dSum.ventaTotal)}</div>
             <div class="today-stat-meta">
               ${dSum.ventaTotal > 0
                 ? `Efec ${formatCOP(dSum.efectivo)} · Transf ${formatCOP(dSum.transf)} · Datáf ${formatCOP(dSum.dataf)}`
-                : 'Sin cierre de caja aún'}
+                : 'Sin cierre de caja'}
             </div>
           </div>
 
           <div class="today-stat-box">
-            <div class="today-stat-label"><span>🧾 Gastos del Día</span><span class="text-red">●</span></div>
+            <div class="today-stat-label"><span>Gastos del día</span><span class="text-red">●</span></div>
             <div class="today-stat-val num text-red">${formatCOP(dSum.gastosTotal)}</div>
-            <div class="today-stat-meta">${dSum.exps.length} factura(s) registrada(s)</div>
+            <div class="today-stat-meta">${dSum.exps.length} factura(s)</div>
           </div>
 
           <div class="today-stat-box">
-            <div class="today-stat-label"><span>👥 Nómina del Día</span><span class="text-amber">●</span></div>
+            <div class="today-stat-label"><span>Nómina del día</span><span class="text-amber">●</span></div>
             <div class="today-stat-val num text-amber">${formatCOP(dSum.nominaTotal)}</div>
-            <div class="today-stat-meta">${dSum.turnosCount} turno(s) · ${dSum.horasTotal} horas</div>
+            <div class="today-stat-meta">${dSum.turnosCount} turno(s) · ${dSum.horasTotal}h</div>
           </div>
 
           <div class="today-stat-box">
-            <div class="today-stat-label"><span>⚖️ Balance del Día</span><span>●</span></div>
+            <div class="today-stat-label"><span>Balance del día</span><span style="color:var(--text-dim)">●</span></div>
             <div class="today-stat-val num ${dSum.netoDia >= 0 ? 'text-green' : 'text-red'}">${dSum.netoDia > 0 ? '+' : ''}${formatCOP(dSum.netoDia)}</div>
-            <div class="today-stat-meta">Ventas − Gastos − Nómina</div>
+            <div class="today-stat-meta">Ventas menos egresos</div>
           </div>
         </div>
 
@@ -747,15 +747,15 @@
       <section class="quick-actions">
         <button class="quick-btn" data-action="new-expense">
           <div class="quick-icon" style="background:var(--red-soft);color:var(--red)">−</div>
-          <span>+ Gasto Hoy</span>
+          <span>Gasto hoy</span>
         </button>
         <button class="quick-btn" data-action="new-payroll">
-          <div class="quick-icon" style="background:var(--purple-soft);color:var(--purple)">👤</div>
-          <span>+ Nómina Hoy</span>
+          <div class="quick-icon" style="background:var(--purple-soft);color:var(--purple)">+</div>
+          <span>Nómina hoy</span>
         </button>
         <button class="quick-btn" data-action="new-sale">
           <div class="quick-icon" style="background:var(--green-soft);color:var(--green)">+</div>
-          <span>+ Venta Hoy</span>
+          <span>Venta hoy</span>
         </button>
       </section>
 
@@ -794,12 +794,12 @@
         </div>
         <div class="kpi-grid">
           <div class="kpi-box">
-            <div class="kpi-box-label">💳 Bold (Banco)</div>
+            <div class="kpi-box-label">Bold (Banco)</div>
             <div class="kpi-box-val num">${lastBold ? formatCOP(lastBold.saldo) : '$0'}</div>
             <div class="kpi-box-sub">${lastBold ? `${formatDayLabel(lastBold.fecha)} · ${esc(lastBold.nota || 'Verificado')}` : 'Sin registro'}</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-box-label">💵 Efectivo (Sergio)</div>
+            <div class="kpi-box-label">Efectivo (Sergio)</div>
             <div class="kpi-box-val num">${lastCash ? formatCOP(lastCash.saldo) : '$0'}</div>
             <div class="kpi-box-sub">${lastCash ? `${formatDayLabel(lastCash.fecha)} · ${esc(lastCash.nota || 'Verificado')}` : 'Sin registro'}</div>
           </div>
