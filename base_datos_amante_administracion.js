@@ -153,13 +153,13 @@ const AMANTE_ADMINISTRACION_DB = {
             "monthKey": "2026-12",
             "label": "Diciembre 2026 (En Curso)",
             "short": "Dic",
-            "status": "En Curso (Corte 07 Dic)",
+            "status": "En Curso (Corte 11 Dic)",
             "ingresosTotal": 1741400,
-            "egresosTotal": 1362540,
-            "netoNotion": 378860,
+            "egresosTotal": 1511240,
+            "netoNotion": 230160,
             "nominaTotal": 702000,
             "breakdown": {
-                "Empleados": 702000, "Cocteleria": 317600, "Cocinas": 146040, "Aseo": 119900,
+                "Empleados": 702000, "Cocteleria": 422500, "Cocinas": 189840, "Aseo": 119900,
                 "Extras": 77000, "Luz": 0, "Claro": 0, "Agua": 0, "Gas": 0, "Pazzi": 0, "Renta": 0
             }
         }
@@ -244,6 +244,8 @@ const AMANTE_ADMINISTRACION_DB = {
         {"date": "2026-12-04", "month": "2026-12", "week": "Semana 1", "cat": "Extras", "proveedor": "Meta", "concepto": "Publicidad Instagram reel", "metodo": "Bold", "valor": 43500},
         {"date": "2026-12-03", "month": "2026-12", "week": "Semana 1", "cat": "Extras", "proveedor": "Instagram", "concepto": "Publicidad Valentina", "metodo": "Bold", "valor": 33500},
 
+        {"date": "2026-12-10", "month": "2026-12", "week": "Semana 2", "cat": "Cocteleria", "proveedor": "Ara (Jeronimo Martins)", "concepto": "Tequila Jose Cuervo 750ml", "metodo": "Bold", "valor": 99900},
+        {"date": "2026-12-10", "month": "2026-12", "week": "Semana 2", "cat": "Cocteleria", "proveedor": "Agua", "concepto": "18 litros de agua", "metodo": "Efectivo", "valor": 5000},
         {"date": "2026-12-06", "month": "2026-12", "week": "Semana 1", "cat": "Cocteleria", "proveedor": "Pulpi morena", "concepto": "Paquete de frutos rojos", "metodo": "Efectivo", "valor": 25000},
         {"date": "2026-12-06", "month": "2026-12", "week": "Semana 1", "cat": "Cocteleria", "proveedor": "Surticongelados", "concepto": "Lyche fresa", "metodo": "Efectivo", "valor": 25000},
         {"date": "2026-12-05", "month": "2026-12", "week": "Semana 1", "cat": "Cocteleria", "proveedor": "Lux", "concepto": "Mitica", "metodo": "Efectivo", "valor": 56600},
@@ -254,6 +256,7 @@ const AMANTE_ADMINISTRACION_DB = {
         {"date": "2026-12-03", "month": "2026-12", "week": "Semana 1", "cat": "Cocteleria", "proveedor": "Ara", "concepto": "Cerezas", "metodo": "Efectivo", "valor": 5000},
         {"date": "2026-12-03", "month": "2026-12", "week": "Semana 1", "cat": "Cocteleria", "proveedor": "Hielo Foca", "concepto": "Bolsa de hielo (20kg)", "metodo": "Efectivo", "valor": 11000},
 
+        {"date": "2026-12-10", "month": "2026-12", "week": "Semana 2", "cat": "Cocina", "proveedor": "Alsur Centro Logistico", "concepto": "Tocineta 1kg, Maiz tierno 1kg, Queso doble crema 450g + domicilio", "metodo": "Bold", "valor": 43800},
         {"date": "2026-12-04", "month": "2026-12", "week": "Semana 1", "cat": "Cocina", "proveedor": "Jeronimo Martins", "concepto": "Huevos", "metodo": "Bold", "valor": 14490},
         {"date": "2026-12-02", "month": "2026-12", "week": "Semana 1", "cat": "Cocina", "proveedor": "Jeronimo Martins", "concepto": "queso tajado", "metodo": "Efectivo", "valor": 11950},
         {"date": "2026-12-02", "month": "2026-12", "week": "Semana 1", "cat": "Cocina", "proveedor": "Sutil", "concepto": "15 panes hamburguesa", "metodo": "Bold", "valor": 19500},
