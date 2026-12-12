@@ -152,19 +152,20 @@
             "monthKey": "2026-12",
             "label": "Diciembre 2026 (En Curso)",
             "short": "Dic",
-            "status": "En Curso (Corte 11 Dic)",
-            "ingresosTotal": 3331400,
-            "egresosTotal": 1963670,
-            "netoNotion": 1367730,
+            "status": "En Curso (Corte 12 Dic)",
+            "ingresosTotal": 3672350,
+            "egresosTotal": 2083050,
+            "netoNotion": 1589300,
             "nominaTotal": 860000,
             "breakdown": {
-                "Empleados": 860000, "Cocteleria": 422500, "Cocinas": 484270, "Aseo": 119900,
+                "Empleados": 860000, "Cocteleria": 497390, "Cocinas": 516660, "Aseo": 132000,
                 "Extras": 77000, "Luz": 0, "Claro": 0, "Agua": 0, "Gas": 0, "Pazzi": 0, "Renta": 0
             }
         }
     ],
 
     "dailySales": [
+        {"date": "2026-12-11", "month": "2026-12", "week": "Semana 2", "dayLabel": "Vie 11 Dic", "toggleTotal": 340950, "efectivo": 46700, "transferencias": 110000, "datafono": 184250, "cocina": 165000, "bebidas": 144500, "notas": "Cierre Notion 11.12.26 ($340.950 toggle / Cocina $165k + Bebidas $144.5k)"},
         {"date": "2026-12-10", "month": "2026-12", "week": "Semana 2", "dayLabel": "Jue 10 Dic", "toggleTotal": 909000, "efectivo": 147800, "transferencias": 176000, "datafono": 585200, "cocina": 198000, "bebidas": 676500, "notas": "Cierre Notion 10.12.26 ($909.000 toggle / Cocina $198k + Bebidas $676.5k)"},
         {"date": "2026-12-09", "month": "2026-12", "week": "Semana 2", "dayLabel": "Mié 09 Dic", "toggleTotal": 681000, "efectivo": 0, "transferencias": 681000, "datafono": 0, "cocina": 321000, "bebidas": 360000, "notas": "Cierre Notion 09.12.26 (Cocina $321k + Bebidas $360k)"},
         {"date": "2026-12-06", "month": "2026-12", "week": "Semana 1", "dayLabel": "Dom 06 Dic", "toggleTotal": 107700, "efectivo": 43200, "transferencias": 64500, "datafono": 0, "cocina": 91200, "bebidas": 10000, "notas": "Cierre Notion 06.12.26 ($107.700 toggle / Cocina $91.2k + Bebidas $10k)"},
@@ -245,6 +246,7 @@
         {"date": "2026-12-04", "month": "2026-12", "week": "Semana 1", "cat": "Extras", "proveedor": "Meta", "concepto": "Publicidad Instagram reel", "metodo": "Bold", "valor": 43500},
         {"date": "2026-12-03", "month": "2026-12", "week": "Semana 1", "cat": "Extras", "proveedor": "Instagram", "concepto": "Publicidad Valentina", "metodo": "Bold", "valor": 33500},
 
+        {"date": "2026-12-12", "month": "2026-12", "week": "Semana 2", "cat": "Cocteleria", "proveedor": "Ara (Jeronimo Martins)", "concepto": "Tequila Jose Cuervo 750ml", "metodo": "Bold", "valor": 74890},
         {"date": "2026-12-10", "month": "2026-12", "week": "Semana 2", "cat": "Cocteleria", "proveedor": "Ara (Jeronimo Martins)", "concepto": "Tequila Jose Cuervo 750ml", "metodo": "Bold", "valor": 99900},
         {"date": "2026-12-10", "month": "2026-12", "week": "Semana 2", "cat": "Cocteleria", "proveedor": "Agua", "concepto": "18 litros de agua", "metodo": "Efectivo", "valor": 5000},
         {"date": "2026-12-06", "month": "2026-12", "week": "Semana 1", "cat": "Cocteleria", "proveedor": "Pulpi morena", "concepto": "Paquete de frutos rojos", "metodo": "Efectivo", "valor": 25000},
@@ -257,6 +259,8 @@
         {"date": "2026-12-03", "month": "2026-12", "week": "Semana 1", "cat": "Cocteleria", "proveedor": "Ara", "concepto": "Cerezas", "metodo": "Efectivo", "valor": 5000},
         {"date": "2026-12-03", "month": "2026-12", "week": "Semana 1", "cat": "Cocteleria", "proveedor": "Hielo Foca", "concepto": "Bolsa de hielo (20kg)", "metodo": "Efectivo", "valor": 11000},
 
+        {"date": "2026-12-12", "month": "2026-12", "week": "Semana 2", "cat": "Cocina", "proveedor": "Ara (Jeronimo Martins)", "concepto": "Huevos tipo A x30", "metodo": "Bold", "valor": 14490},
+        {"date": "2026-12-11", "month": "2026-12", "week": "Semana 2", "cat": "Cocina", "proveedor": "Chorizos", "concepto": "Chorizos", "metodo": "Efectivo", "valor": 17900},
         {"date": "2026-12-10", "month": "2026-12", "week": "Semana 2", "cat": "Cocina", "proveedor": "Alsur Centro Logistico", "concepto": "Tocineta 1kg, Maiz tierno 1kg, Queso doble crema 450g + domicilio", "metodo": "Bold", "valor": 43800},
         {"date": "2026-12-09", "month": "2026-12", "week": "Semana 2", "cat": "Cocina", "proveedor": "Gaseosas Lux SAS", "concepto": "2 pacas rosada", "metodo": "Bold", "valor": 173600},
         {"date": "2026-12-09", "month": "2026-12", "week": "Semana 2", "cat": "Cocina", "proveedor": "Inversiones minagro GP SAS", "concepto": "Carne y pechuga", "metodo": "Bold", "valor": 94680},
@@ -268,6 +272,7 @@
         {"date": "2026-12-02", "month": "2026-12", "week": "Semana 1", "cat": "Cocina", "proveedor": "SALSAMENTARIA LA SANJUANERA", "concepto": "SALSAMENTARIA LA SANJUANERA", "metodo": "Bold", "valor": 44700},
         {"date": "2026-12-01", "month": "2026-12", "week": "Semana 1", "cat": "Cocina", "proveedor": "COMERCIALIZADORA FRUBANA", "concepto": "Vegetales y aceite", "metodo": "Bold", "valor": 55400},
 
+        {"date": "2026-12-12", "month": "2026-12", "week": "Semana 2", "cat": "Aseo", "proveedor": "Ara (Jeronimo Martins)", "concepto": "Bolsa Agentex, Servilletas Arbo, Papel Higienico Arbora 4R", "metodo": "Bold", "valor": 12100},
         {"date": "2026-12-02", "month": "2026-12", "week": "Semana 1", "cat": "Aseo", "proveedor": "El barcino carnicería", "concepto": "Carne, pollo", "metodo": "Bold", "valor": 86300},
         {"date": "2026-12-02", "month": "2026-12", "week": "Semana 1", "cat": "Aseo", "proveedor": "Henryplast", "concepto": "Bolsas y toallas", "metodo": "Bold", "valor": 33600},
 
